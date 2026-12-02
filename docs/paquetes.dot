@@ -1,0 +1,1 @@
+digraph { rankdir=TB; node [shape=folder,style=filled,fillcolor="#eaf4f4"]; views -> services; views -> entities; services -> repositories; services -> entities; repositories -> entities; Main -> views; }

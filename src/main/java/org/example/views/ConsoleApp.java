@@ -1,0 +1,8 @@
+package org.example.views;
+import java.util.Scanner;
+import org.example.entities.Patient;
+import org.example.services.*;
+/** Alternativa en consola para demostrar el CRUD. */
+public class ConsoleApp {
+    public static void main(String[] args){Scanner in=new Scanner(System.in);System.out.print("Usuario: ");String user=in.nextLine();System.out.print("Clave: ");String role=new AuthService().login(user,in.nextLine());if(role==null){System.out.println("Acceso denegado");return;}IPatientService service=new PatientServiceImpl(role);while(true){System.out.println("1.Listar 2.Registrar 3.Editar 4.Eliminar 5.Atender 0.Salir");String option=in.nextLine();try{if(option.equals("0"))return;if(option.equals("1")){for(Patient p:service.all())System.out.println(p.getDocument()+" | "+p.getName()+" | "+p.getCurrent().getLevel());continue;}System.out.print("Documento ficticio: ");String doc=in.nextLine();Patient found=service.all().stream().filter(p->p.getDocument().equals(doc)).findFirst().orElse(null);if(option.equals("2")||option.equals("3")){System.out.print("Nombre: ");String name=in.nextLine();System.out.print("Edad: ");int age=Integer.parseInt(in.nextLine());System.out.print("Contacto: ");String contact=in.nextLine();String reason="";int level=1;if(option.equals("2")){System.out.print("Motivo: ");reason=in.nextLine();System.out.print("Nivel manual 1-5: ");level=Integer.parseInt(in.nextLine());}service.save(doc,name,age,contact,reason,level,option.equals("3"));}else if(found==null)System.out.println("No encontrado");else if(option.equals("4")&&role.equals("Administrador"))service.delete(found);else if(option.equals("5"))service.attend(found);else System.out.println("Opción no permitida");}catch(RuntimeException ex){System.out.println(ex.getMessage());}}}
+}
